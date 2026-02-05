@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="BuildYourBowl.PointOfSale.FriesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BuildYourBowl.PointOfSale"
+             mc:Ignorable="d" 
+             d:DesignHeight="625" d:DesignWidth="275">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="3*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Top" 
+                   FontSize="30" Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>
+        <TextBlock HorizontalAlignment="Left" Margin="20,0,0,0" VerticalAlignment="Top" 
+                   FontSize="15" Text="{Binding Description}" Grid.Row="1" Grid.Column="0"/>
+        <ComboBox HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Top" 
+                  FontSize="20" ItemsSource="{Binding Source={StaticResource ResourceKey=sizes}}" 
+                  SelectedItem="{Binding Size}" Grid.Row="2" Grid.Column="0"/>
+        <Viewbox Grid.Row="3" Grid.Column="0" Margin="20,40,0,5" HorizontalAlignment="Left">
+            <CheckBox IsChecked="{Binding Curly}"/>
+        </Viewbox>
+        <TextBlock VerticalAlignment="Center" FontSize="25" Grid.Row="3" Margin="50,30,0,0" Text="Curly"/>
+        <TextBlock HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Top" 
+                   FontSize="25" Text="Calories: " Grid.Row="4" Grid.Column="0"/>
+        <TextBlock HorizontalAlignment="Left" Margin="125,20,0,0" VerticalAlignment="Top" 
+                   FontSize="25" Text="{Binding Calories}" Grid.Row="4" Grid.Column="0"/>
+    </Grid>
+</UserControl>

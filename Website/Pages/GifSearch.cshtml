@@ -1,0 +1,108 @@
+﻿@page
+@model Website.Pages.GifSearchModel
+@{
+    <title>@ViewData["Title"] = GifSearch</title>
+}
+
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- Search Box -->
+    <h2>Welcome! Great job finding the secret cat cafe's own database of cats!</h2>
+    <h6><i>In order to search for a gif, you must have the word "cat" entered in your search!</i></h6>
+    <input type="text" id="searchQuery" placeholder="Enter search">
+    <button onclick="searchGifs()">Search</button>
+    <p id="searchError" style="color: red; display: none;">Search must contain the word "cat"!</p>
+    <p/>
+    <p>Example searches:</p>
+    <ul>
+        <li>cat dancing</li>
+        <li>cat sleeping</li>
+        <li>etc.</li>
+    </ul>
+
+    <!-- Container for GIFs -->
+    <div id="gifContainer"></div>
+
+    <script>
+        // url Async requesting function
+        function httpGetAsync(theUrl, callback) {
+            // create the request object
+            var xmlHttp = new XMLHttpRequest();
+
+            // set the state change callback to capture when the response comes in
+            xmlHttp.onreadystatechange = function () {
+                if (xmlHttp.readyState == 4 && xmlHttp.status == 200) {
+                    callback(xmlHttp.responseText);
+                }
+            }
+
+            // open as a GET call, pass in the url and set async = True
+            xmlHttp.open("GET", theUrl, true);
+
+            // call send with no params as they were passed in on the url string
+            xmlHttp.send(null);
+        }
+
+        // callback for the top 8 GIFs of search
+        function tenorCallback_search(responsetext) {
+            // Parse the JSON response
+            var response_objects = JSON.parse(responsetext);
+
+            var gifs = response_objects["results"];
+
+            // Clear previous GIFs
+            document.getElementById("gifContainer").innerHTML = "";
+
+            // Load each GIF
+            gifs.forEach(function (gif, index) {
+                var previewUrl = gif["media_formats"]["nanogif"]["url"];
+
+                // Create an image element for the GIF
+                var gifImg = document.createElement("img");
+                gifImg.src = previewUrl;
+                gifImg.alt = "GIF";
+
+                // Set the width and height of the GIF
+                gifImg.style.width = "200px"; // Set your desired width
+                gifImg.style.height = "150px"; // Set your desired height
+
+                // Append the image element to the gifContainer
+                document.getElementById("gifContainer").appendChild(gifImg);
+            });
+        }
+
+        // function to call the Tenor search API
+        function searchGifs() {
+            // set the apikey and limit
+            var apiKey = "AIzaSyBatulkK0klyHMGhQv8PjaDbLd6Hn7i2hw";
+            var clientKey = "my_test_app";
+            var limit = 48;
+
+            // Get the search query from the input
+            var searchQuery = document.getElementById("searchQuery").value;
+
+            //Added search must contain cat
+            // Convert the search query to lowercase for case-insensitive comparison
+            var lowercaseQuery = searchQuery.toLowerCase();
+
+            // Check if the search query contains the word "cat"
+            if (lowercaseQuery.indexOf("cat") === -1) {
+                // If "cat" is not found in the search query, display a warning message
+                document.getElementById("searchError").style.display = "block";
+                return; // Exit the function without proceeding with the search
+            }
+
+            // Hide the error message if the search query contains the word "cat"
+            document.getElementById("searchError").style.display = "none";
+
+            // Construct the search URL
+            var searchUrl = "https://tenor.googleapis.com/v2/search?q=" + searchQuery + "&key=" +
+                apiKey + "&client_key=" + clientKey + "&limit=" + limit;
+
+            // Make the HTTP request
+            httpGetAsync(searchUrl, tenorCallback_search);
+        }
+    </script>
+</body>
+</html>

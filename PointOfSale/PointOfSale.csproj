@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>BuildYourBowl.PointOfSale</AssemblyName>
+    <RootNamespace>BuildYourBowl.PointOfSale</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\CatChicken.png" />
+    <None Remove="Images\CatCup.png" />
+    <None Remove="Images\CatNachos.png" />
+    <None Remove="Images\CatSides.png" />
+    <None Remove="Images\CatSleepIngWoodenBowl.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Data\Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\CatChicken.png" />
+    <Resource Include="Images\CatCup.png" />
+    <Resource Include="Images\CatNachos.png" />
+    <Resource Include="Images\CatSides.png" />
+    <Resource Include="Images\CatSleepIngWoodenBowl.png" />
+  </ItemGroup>
+
+</Project>

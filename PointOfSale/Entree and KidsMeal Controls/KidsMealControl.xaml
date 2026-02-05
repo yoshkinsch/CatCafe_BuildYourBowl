@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="BuildYourBowl.PointOfSale.KidsMealControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BuildYourBowl.PointOfSale"
+             mc:Ignorable="d" 
+             d:DesignHeight="625" d:DesignWidth="825">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        
+        <!--Kids Meal (Left) Options-->
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="4*"/>
+            </Grid.RowDefinitions>
+
+            <!--Title and Description-->
+            <TextBlock HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Top" 
+            FontSize="20" Text="{Binding Name}" Grid.Row="0" Grid.Column="0"/>
+            <TextBlock HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Bottom" 
+            FontSize="15" Text="{Binding Description}" Grid.Row="0" Grid.Column="0"/>
+
+            <!--CountBox #of items-->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.5*"/>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="4*"/>
+                </Grid.RowDefinitions>
+
+                <local:CountBox Count="{Binding Path=ItemCount, Mode=TwoWay}" Grid.Row="1" Grid.Column="1"/>
+            </Grid>
+
+            <Viewbox x:Name="AmericanCheeseDisplay" Grid.Row="2" Margin="20,50,0,5" HorizontalAlignment="Left" Visibility="Hidden">
+                <CheckBox Content="American Cheese" IsChecked="{Binding AmericanCheese}"/>
+            </Viewbox>
+
+            <!--Calories-->
+            <TextBlock HorizontalAlignment="Left" Margin="20,20,0,0" VerticalAlignment="Top" 
+            FontSize="20" Text="Total Calories: " Grid.Row="3" Grid.Column="0"/>
+            <TextBlock HorizontalAlignment="Left" Margin="150,20,0,0" VerticalAlignment="Top" 
+            FontSize="20" Text="{Binding Calories}" Grid.Row="3" Grid.Column="0"/>
+            
+            <!--Side and Drink-->
+            <Grid Grid.Row="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <!--Sides-->
+                <TextBlock Text="Side Choice:" Grid.Row="0" Margin="50,0,0,0"/>
+                <StackPanel x:Name="SideOptions" Grid.Row="0" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <RadioButton GroupName="SideGroup" Content="Fries" Checked="SideChecked"/>
+                    <RadioButton GroupName="SideGroup" Content="Refried Beans" Checked="SideChecked"/>
+                    <RadioButton GroupName="SideGroup" Content="Street Corn" Checked="SideChecked"/>
+                </StackPanel>
+
+                <!--Drinks-->
+                <TextBlock Text="Drink Choice:" Grid.Row="0" Margin="50,45,0,0" VerticalAlignment="Center"/>
+                <StackPanel x:Name="DrinkOptions" Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                    <RadioButton GroupName="DrinkGroup" Content="Milk" Checked="DrinkChecked"/>
+                    <RadioButton GroupName="DrinkGroup" Content="Horchata" Checked="DrinkChecked"/>
+                    <RadioButton GroupName="DrinkGroup" Content="Agua Fresca" Checked="DrinkChecked"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!--Side Options for Kids Meal-->
+        <local:FriesControl x:Name="FriesDisplay" Grid.Column="1" Visibility="Hidden"/>
+        <local:RefriedBeansControl x:Name="BeansDisplay" Grid.Column="1" Visibility="Hidden"/>
+        <local:StreetCornControl x:Name="CornDisplay" Grid.Column="1" Visibility="Hidden"/>
+
+        <!--Drink Options for Kids Meal-->
+        <local:MilkControl x:Name="MilkDisplay" Grid.Column="2" Visibility="Hidden"/>
+        <local:HorchataControl x:Name="HorchataDisplay" Grid.Column="2" Visibility="Hidden"/>
+        <local:AguaFrescaControl x:Name="AguaFrescaDisplay" Grid.Column="2" Visibility="Hidden"/>
+    </Grid>
+</UserControl>

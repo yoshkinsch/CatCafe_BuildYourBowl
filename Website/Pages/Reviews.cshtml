@@ -1,0 +1,24 @@
+﻿@page
+@model Website.Pages.ReviewsModel
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<h1>Reviews</h1>
+<form method="post">
+    <textarea name="TextBody" placeholder="Enter review" value="@Model.TextBody" style="width: 500px; height: 150px; margin-left: 35px;"></textarea>
+    <br/>
+    <input type="submit" value="Submit Review" style="margin-left: 35px;" />
+</form>
+
+<ul style="list-style-type: none;">
+    @foreach (var r in Model.AllReviews)
+    {
+        <h2>__________________________________________________________</h2>
+        <li>
+            <h5>@r.Text</h5>
+            <h5>@r.Time</h5>
+        </li>
+        <br/>
+    }
+</ul>

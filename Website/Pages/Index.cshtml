@@ -1,0 +1,292 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form id="menu-searchid">
+
+    <div class="text-center">
+        <h1 class="display-4">Welcome to Build Your Bowl!</h1>
+        <p style="font-size: 100%">Thank you for choosing <strong>Cat Bowl Cafe!</strong> We hope you have a Cat-tastic experience!</p>
+    </div>
+    <div id="searching-result" style="display: flex; flex-direction: column;">
+        <div id="search" style="margin-bottom: 20px;">
+            <input type="text" name="SearchTerms" value="@Model.SearchTerms" />
+            <input type="submit" value="Search">
+        </div style="display: flex; flex-direction: column;">
+        <div style="display: flex; flex-direction: column; margin-bottom: 20px;">
+            <h4>Calories</h4>
+            <div>
+                Between
+                <input name="CaloriesMin" type="number" min="0" max="2000" step="10" placeholder="min" value="@Model.CaloriesMin" />
+                and
+                <input name="CaloriesMax" type="number" min="0" max="2000" step="10" placeholder="max" value="@Model.CaloriesMax" />
+            </div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; margin-bottom: 20px;">
+            <h4>Price</h4>
+            <div>
+                Between
+                <input name="PriceMin" type="number" min="0" max="25" step="1.0" placeholder="min" value="@Model.PriceMin" />
+                and
+                <input name="PriceMax" type="number" min="0" max="50" step="1.0" placeholder="max" value="@Model.PriceMax" />
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div id="results">
+        <section id="entrees">
+            <h2 style="text-decoration: underline;">Entrees</h2>
+            <div>
+                <ul class="menu-items">
+                    <li>
+                        @foreach (var i in IndexModel.EntreeItems)
+                        {
+                            <div class="item">
+                                <p><strong>@i.Name</strong></p>
+                                @foreach (var item in i.PreparationInformation)
+                                {
+                                    <p>- @item</p>
+                                }
+                                <p>Price: @i.Price.ToString("C")</p>
+                                <p>Calories: @i.Calories</p>
+                            </div>
+                        }
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="ingredients">
+            <h2>Ingredients</h2>
+            <div class="ingredient-salsa-tables">
+                <table class="ingredient-table">
+                    <tr>
+                        <th>Name</th>
+                        <th>Calories</th>
+                        <th>Additional Cost (build-your-owns)</th>
+                    </tr>
+
+                    @foreach (var i in IndexModel.Ingredients)
+                    {
+                        <tr>
+                            <td>@i.Name</td>
+                            <td>@i.Calories</td>
+                            <td>@i.UnitCost.ToString("C")</td>
+                        </tr>
+                    }
+                </table>
+
+                <table class="salsa-table">
+                    <tr>
+                        <th>Salsa Choice</th>
+                    </tr>
+
+                    @foreach (var i in IndexModel.Salsas)
+                    {
+                        <tr>
+                            <td>@i.ToString()</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </section>
+
+        <section id="sides">
+            <p><h2 style="text-decoration: underline;">Sides</h2> <em>Sorry! The cats were playing with the sides earlier, so they might be a little scrambled up!</em></p>
+            <div>
+                @for (int i = 0; i < 3; i++)
+                {
+                    @if (i == 0)
+                    {
+                        <h4>Fries</h4>
+                    }
+                    @if (i == 1)
+                    {
+                        <h4>Refried Beans</h4>
+                    }
+                    @if (i == 2)
+                    {
+                        <h4>Street Corn</h4>
+                    }
+
+                    <ul class="menu-items">
+                        <li>
+                            @foreach (var j in IndexModel.SideItems)
+                            {
+                                @if (i == 0 && j.Name is "Fries")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 1 && j.Name is "Refried Beans")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 2 && j.Name is "Street Corn")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                            }
+                        </li>
+                    </ul>
+                }
+            </div>
+        </section>
+        <section id="drinks">
+            <p><h2 style="text-decoration: underline;">Drinks</h2> <em>Sorry! The cats were playing with the drinks as well earlier, so they might be a little scrambled up!</em></p>
+            <div>
+                @for (int i = 0; i < 3; i++)
+                {
+                    @if (i == 0)
+                    {
+                        <h4>AguaFresca</h4>
+                    }
+                    @if (i == 1)
+                    {
+                        <h4>Horchata</h4>
+                    }
+                    @if (i == 2)
+                    {
+                        <h4>Milk</h4>
+                    }
+
+                    <ul class="menu-items">
+                        <li>
+                            @foreach (var j in IndexModel.DrinkItems)
+                            {
+                                @if (i == 0 && j.Name is "Agua Fresca")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 1 && j.Name is "Horchata")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 2 && j.Name is "Milk")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                            }
+                        </li>
+                    </ul>
+                }
+            </div>
+        </section>
+        <section id="kids-meals">
+            <p><h2 style="text-decoration: underline;">Kids Meals</h2> <em>Sorry! The cats were playing with the kids meals as well earlier, so they might be a little scrambled up!</em></p>
+            <div>
+                @for (int i = 0; i < 3; i++)
+                {
+                    @if (i == 0)
+                    {
+                        <h3>Chicken Nuggets</h3>
+                    }
+                    @if (i == 1)
+                    {
+                        <h3>Corn-dog Bites</h3>
+                    }
+                    @if (i == 2)
+                    {
+                        <h3>Sliders</h3>
+                    }
+
+                    <ul class="menu-items">
+                        <li>
+                            @foreach (var j in IndexModel.KidsMenuItems)
+                            {
+                                @if (i == 0 && j.Name is "Chicken Nuggets Kids Meal")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 1 && j.Name is "Corn Dog Bites Kids Meal")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                                @if (i == 2 && j.Name is "Sliders Kids Meal")
+                                {
+                                    <div class="item">
+                                        <p><strong>@j.Name</strong></p>
+                                        @foreach (var item in j.PreparationInformation)
+                                        {
+                                            <p>- @item</p>
+                                        }
+                                        <p>Price: @j.Price.ToString("C")</p>
+                                        <p>Calories: @j.Calories</p>
+                                    </div>
+                                }
+                            }
+                        </li>
+                    </ul>
+                }
+            </div>
+        </section>
+    </div>
+</form>
